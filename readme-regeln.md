@@ -10,12 +10,12 @@ Ergänzung zu `symcon-module-rules.md`. Gilt, sobald PHPDoc, `form.json`-Doku, R
   - Erstelle im Hauptordner eine README.md mit einer Anwenderbeschreibung der Library und dessen Bestandteile.
   - Der Aufbau der README.md sollte wie folgt aussehen:
     - **1. Funktionsumfang**
-    - **Vorbemerkungen** <Bei Bedarf einfügen, wenn die z.B. umfange Vorbereitungen an Hardware oder Software notwenig sind, um die Library nutzen zu können. Details siehe die nächsten zwei Punkte.>
+    - **Vorbemerkungen** <Bei Bedarf einfügen, wenn z. B. umfangreiche Vorbereitungen an Hardware oder Software notwendig sind, um die Library nutzen zu können. Details siehe die nächsten zwei Punkte.>
       - **Zur Library** <Kurze Leistungsabgrenzung wenn z.B. nicht der ganze Protokollstack, oder nicht alle Geräte unterstützt werden.>
       - **Zur Integration von Geräten** <Beschreibung wenn z.B. vorher bestimmte Freigaben, API-Keys, Zugangsdaten usw. benötigt werden, damit die Library genutzt werden kann.>
     - **2. Voraussetzungen**
     - **3. Software-Installation**
-    - **4. Enthaltende Module**
+    - **4. Enthaltene Module**
       - <Auflistung alle Module mit Überschrift (+Link zur Dokumentation) und kurzer Beschreibung der Funktionalität>
     - **5. Anhang**
       - **1. GUID der Module**
