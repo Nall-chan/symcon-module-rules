@@ -20,7 +20,7 @@ Ergänzung zu `symcon-module-rules.md`. Gilt, sobald PHPDoc, `form.json`-Doku, R
     - **5. Anhang**
       - **1. GUID der Module**
       - **2. Changelog**
-      - **3. Spenden**
+      - **3. Spenden** <Einleitungssatz nur „Schenkungen als Unterstützung für den Autor werden hier akzeptiert:“, ohne „für die nicht kommerzielle Nutzung kostenlos“; die Nutzungsbedingungen regelt die Lizenz. Gleicher Text (englisch „Donations in support of the author are accepted here:“) im Spendenbereich der `form.json`.>
     - **6. Lizenz**
   - Erstelle in jedem Ordner eine README.md mit einer Anwenderbeschreibung des Moduls und dessen Funktionalität.
   - Der Aufbau der README.md sollte wie folgt aussehen:
@@ -36,7 +36,7 @@ Ergänzung zu `symcon-module-rules.md`. Gilt, sobald PHPDoc, `form.json`-Doku, R
     - **8. Aktionen**
     - **9. Anhang**
       - **1. Changelog**
-      - **2. Spenden**
+      - **2. Spenden** <Einleitungssatz wie in der Haupt-README.>
     - **10. Lizenz**
   - Im Abschnitt **8. Aktionen** der Modul-READMEs: Wird immer einleitend folgender Standardtext verwendet:
     `**Grundsätzlich können alle bedienbaren Statusvariablen als Ziel einer [`Aktion`](https://www.symcon.de/service/dokumentation/konzepte/automationen/ablaufplaene/aktionen/) mit `Auf Wert schalten` angesteuert werden, so dass hier keine speziellen Aktionen benutzt werden müssen.**`
