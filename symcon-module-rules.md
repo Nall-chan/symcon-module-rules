@@ -61,7 +61,7 @@ Das Symcon-System ist über den integrierten MCP-Server `symcon` angebunden (Sym
   - Skalierung und Einheit jedes Rohwerts belegen: Referenzimplementierung, Herstellerdoku oder Plausibilitätsrechnung mit Live-Werten. Annahmen im Code-Kommentar und in `STATUS.md` kennzeichnen.
   - Liefert ein Gerät einen Wert nicht mit, darf er nicht als 0 oder Fehler gewertet werden, wenn das Protokoll „fehlt“ und „0“ nicht unterscheidet (z. B. Protobuf proto3). Wertvariablen behalten dann ihren letzten Wert. Status- und Alarmvariablen gehen erst nach mehreren Abfragen in Folge ohne Wert auf Alarm.
 - **Namenskonventionen:**
-  - Klassenname = Modulname (z. B. `MyModule`).
+  - Klassenname = Modulname ohne Leerzeichen. Der `name` in `module.json` darf Leerzeichen enthalten (z. B. Modulname `TTS VoiceRSS`, Klasse `TTSVoiceRSS`).
   - Methoden in CamelCase (z. B. `GetStatus()`).
   - **Instanz-Funktionen dürfen nicht mit PHP-Funktionen kollidieren:** Symcon legt für jede öffentliche Methode die globale Funktion `<Präfix>_<Methode>` an. PHP unterscheidet bei Funktionsnamen nicht zwischen Groß- und Kleinschreibung, `OPCACHE_Reset` ist also `opcache_reset`. Eine Kollision lässt das Anlegen der Funktionen im PHP-Worker scheitern: systemweit „Could not start PHP! (failed to fill whole buffer)“ bei allen Instanzen und Skripten, auch nach Neustart; nur Abschalten der Library hilft. Gefährdet sind Präfixe, die wie eine PHP-Erweiterung heißen (z. B. `CURL`, `JSON`, `MB`, `OPCACHE`, `SODIUM`). Vor dem Hinzufügen einer öffentlichen Methode prüfen; per Unit-Test absichern (`function_exists` und `ReflectionFunction::isInternal()`, da die Stubs die Instanz-Funktionen selbst anlegen).
   - Variablen in CamelCase (z. B. `$myVariable`).
