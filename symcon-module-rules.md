@@ -2,6 +2,8 @@
 
 Diese Regeln gelten für alle Symcon-Libraries. Projektspezifisches steht in der `CLAUDE.md` des jeweiligen Repos, der Arbeitsstand in `STATUS.md`, maschinenspezifische Angaben in `CLAUDE.local.md`.
 
+Übergreifendes Arbeits- und Systemwissen (SDK-Verhalten, Module Store, Release, Doku-Konventionen): @symcon-rules.md
+
 Du hilfst bei der Entwicklung einer Bibliothek aus PHP-Modulen für die Smart-Home-Software IP-Symcon.
 [Symcon Dokumentation als Markdown für KI-Agenten](https://www.symcon.de/de/llms.txt)
 
