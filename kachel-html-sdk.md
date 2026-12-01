@@ -2,6 +2,23 @@
 
 Ergänzung zu `symcon-module-rules.md`. Gilt für Module mit eigener HTML-Kachel (`SetVisualizationType(1)`, `GetVisualizationTile()`), die die Kachel-Visualisierung als iframe unter `/visu/<InstanzID>` lädt.
 
+## Maximierte Kachel nur mit Visualisierungstyp 2 (ab 9.1)
+
+**Fehlerbild:** Die eigene HTML-Kachel erscheint im Raster, maximiert zeigt die Visu aber nicht das HTML der Kachel.
+
+**Ursache:** `SetVisualizationType(1)` (`INSTANCE_VISUALIZATION_TYPE_HTML`) gilt nur für die Kachel im Raster. Für HTML auch im Vollbild gibt es ab Symcon 9.1 den Typ 2 (`INSTANCE_VISUALIZATION_TYPE_HTML_FULLSCREEN`).
+
+**Umsetzung:** Die Werte als eigene Klassenkonstanten ablegen und die Kernel-Konstante nur per `defined()` zur Erkennung der Version nutzen (siehe Regel „Kernel-Konstanten und Mindestversion“ in `symcon-module-rules.md`; vor 9.1 fehlt die Konstante, ein direkter Zugriff wäre ein Fatal Error):
+
+```php
+private const VisualizationTypeHTML = 1;
+private const VisualizationTypeHTMLFullscreen = 2;
+
+$this->SetVisualizationType(defined('INSTANCE_VISUALIZATION_TYPE_HTML_FULLSCREEN') ? self::VisualizationTypeHTMLFullscreen : self::VisualizationTypeHTML);
+```
+
+Mit Typ 2 greift beim Maximieren auch der „Zurück“-Fehler (nächster Abschnitt); den Workaround deshalb immer einbauen. Live geprüft (Symcon 9.1, BVIP Cam Images, 2026-11-30): maximiert bedienbar, ein „Zurück“ schließt den Dialog.
+
 ## Browser-„Zurück“ schließt die maximierte Kachel nicht
 
 **Fehlerbild:** Nach dem Maximieren einer eigenen HTML-Kachel schließt das erste „Zurück“ im Browser den Dialog nicht. Stattdessen überlagert der Titel der Visu den Inhalt der Kachel. Erst ein weiteres „Zurück“ schließt den Dialog. Normale Kacheln (ohne eigenes HTML) sind nicht betroffen. Beobachtet an FritzBox und YouTube Music (Symcon 9.1, Chrome).
