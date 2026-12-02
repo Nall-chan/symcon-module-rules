@@ -33,6 +33,7 @@ Das Symcon-System ist über den integrierten MCP-Server `symcon` angebunden (Sym
   - `form.json`: Konfigurationsformular für die Console.
   - `module.php`: Hauptklasse des Moduls.
   - `locale.json`: Übersetzungen.
+  - Der Modulname aus `module.json` (`name`) wird nur übersetzt, wenn er als Schlüssel in der `locale.json` des Moduls steht (z. B. `"MAP5000 Area": "MAP5000 Bereich"`); `aliases` bleibt dafür leer. Per Unit-Test prüfen.
 - **Lebenszyklus-Methoden:**
   - Der Aufbau ist hier genauer beschrieben: `https://www.symcon.de/de/llms/developer/sdk-tools/sdk-php/module.md`
   - `Create()`: Properties mit `$this->RegisterPropertyString(...)` etc. registrieren. Timer und Attribute registrieren. Buffer initialisieren.

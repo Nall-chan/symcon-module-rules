@@ -6,6 +6,11 @@ Ergänzung zu `symcon-module-rules.md` (Regeln für den Modulcode): Hier steht �
 
 - `IPSModuleStrict`: Eine per Skript angelegte Instanz (`IPS_CreateInstance`, auch über den MCP-Server) verbindet sich nicht selbst mit einem Parent. Das ist gewolltes Verhalten, kein Fehler: Das Verbinden übernimmt die Konsole (über `GetCompatibleParents` bzw. die `create`-Kette eines Konfigurators). Testinstanzen danach selbst per `IPS_ConnectInstance` verbinden.
 
+- `$_IPS` ist in Symcon ein Superglobal und in jeder Methode ohne `global` verfügbar (z. B. `$_IPS['THREAD']` für die Thread-Nummer im Debug, `$_IPS['SENDER']`).
+- Schleifen, die sich selbst per `IPS_RunScriptText` neu starten (z. B. Long Poll), bricht Symcon nach etwa 100 Durchläufen als Endlosschleife ab. Jede Wiederholung stattdessen über `RegisterOnceTimer` entkoppeln; so läuft sie in einem neuen Thread und die Erkennung greift nicht.
+
+- `symcon_tile_preview` friert das HTML der Instanz-Kachel beim Erzeugen des Links ein (`GetVisualizationTile` wird einmal aufgerufen). Nach Änderungen an Kachel-Skript oder CSS einen neuen Link holen. Der Einzel-Link (`…/html/<ID>?…`) lässt sich mit `tile-screenshot.mjs` (TILE_URL) direkt in Kachelgröße aufnehmen; die Seite setzt die Kartenfarbe nicht als Hintergrund, dunkles Design daher nur in der echten Visu prüfen.
+
 ## Module Store und Release
 
 - Fragen zum Symcon Module Store (Veröffentlichungsstand, Releases, Kanäle) beantwortet der Agent „Symcon Modul Store Manager“. Ihn fragen, statt den Store-Stand zu vermuten oder aus `STATUS.md` abzuleiten.
