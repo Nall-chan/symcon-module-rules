@@ -14,7 +14,7 @@ Ergänzung zu `symcon-module-rules.md`. Gilt, sobald PHPDoc, `form.json`-Doku, R
       - **Zur Library** <Kurze Leistungsabgrenzung wenn z.B. nicht der ganze Protokollstack, oder nicht alle Geräte unterstützt werden.>
       - **Zur Integration von Geräten** <Beschreibung wenn z.B. vorher bestimmte Freigaben, API-Keys, Zugangsdaten usw. benötigt werden, damit die Library genutzt werden kann.>
     - **2. Voraussetzungen**
-    - **3. Software-Installation**
+    - **3. Software-Installation** <Nur über den Module Store. Nie das Module Control bzw. eine Git-URL als Alternative nennen, auch nicht vor der Veröffentlichung im Store.>
     - **4. Enthaltene Module**
       - <Auflistung alle Module mit Überschrift (+Link zur Dokumentation) und kurzer Beschreibung der Funktionalität>
     - **5. Anhang**
@@ -27,7 +27,7 @@ Ergänzung zu `symcon-module-rules.md`. Gilt, sobald PHPDoc, `form.json`-Doku, R
   - Der Aufbau der README.md sollte wie folgt aussehen:
     - **1. Funktionsumfang**
     - **2. Voraussetzungen**
-    - **3. Software-Installation**
+    - **3. Software-Installation** <Nur ein Verweis auf die Haupt-README, in allen Modulen gleich formuliert: „Dieses Modul ist Bestandteil der [<Library> Library](../README.md#3-software-installation).“>
     - **4. Einrichten der Instanzen in IP-Symcon**
     - **5. Statusvariablen**
     - **6. Visualisierung**
