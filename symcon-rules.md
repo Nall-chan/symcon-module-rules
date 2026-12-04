@@ -26,6 +26,7 @@ Ergänzung zu `symcon-module-rules.md` (Regeln für den Modulcode): Hier steht �
 ## Module Store und Release
 
 - Fragen zum Symcon Module Store (Veröffentlichungsstand, Releases, Kanäle) beantwortet der Agent „Symcon Modul Store Manager“. Ihn fragen, statt den Store-Stand zu vermuten oder aus `STATUS.md` abzuleiten.
+- Ein Modul, das nur im Kanal Beta veröffentlicht ist, findet die Store-Suche der Konsole nur, wenn der Suchtext 1:1 dem (lokalisierten) Namen entspricht. In der README unter „Software-Installation“ und für `imgs/install.png` deshalb den exakten Namen verwenden (Nutzer, 2026-12-04).
 - Vor jedem Commit, der in den Store geht, `git status` prüfen: Alle offenen Änderungen (auch `tests/phpunit.xml` und das Submodul `.claude-rules`) gehören in diesen Commit oder werden vorher mit dem Nutzer geklärt. Nichts eigenmächtig ausklammern, sonst passt der eingereichte Commit nicht mehr zum Stand im Repo.
 
 ## Dokumentation und Screenshots
