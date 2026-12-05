@@ -23,6 +23,7 @@ Ergänzung zu `symcon-module-rules.md`. Gilt, sobald PHPDoc, `form.json`-Doku, R
       - **3. Spenden** <Einleitungssatz nur „Schenkungen als Unterstützung für den Autor werden hier akzeptiert:“, ohne „für die nicht kommerzielle Nutzung kostenlos“; die Nutzungsbedingungen regelt die Lizenz. Gleicher Text (englisch „Donations in support of the author are accepted here:“) im Spendenbereich der `form.json`.>
     - **6. Lizenz**
     - **7. Rechtliche Hinweise** (optional) <Für Libraries, die Geräte oder Dienste eines Herstellers anbinden: keine Verbindung zum Hersteller (genaue Firmierung laut Impressum recherchieren, auch Vorgänger- oder Muttergesellschaft, wenn deren Marke im Namen steht), Quelle der Protokollkenntnisse (z. B. frei verfügbare Herstellerdokumentation), Markenhinweis (Marken der jeweiligen Inhaber, nur zur Bezeichnung kompatibler Geräte verwendet). Nur in der Haupt-README. Beispiel: BVIP.>
+  - **Library mit genau einem Modul:** nur eine zusammenhängende README.md im Hauptordner, keine zweite im Modulordner (Nutzer, 2026-12-05, GitHubStatus). Aufbau wie die Modul-README unten (1. Funktionsumfang bis 10. Lizenz), **3. Software-Installation** mit dem Text und `install.png` der Haupt-README, im Anhang zusätzlich **GUID der Module** vor dem Changelog; „4. Enthaltene Module“ entfällt. Alle Bilder liegen dann in `imgs/` im Hauptordner.
   - Erstelle in jedem Ordner eine README.md mit einer Anwenderbeschreibung des Moduls und dessen Funktionalität.
   - Der Aufbau der README.md sollte wie folgt aussehen:
     - **1. Funktionsumfang**
