@@ -55,7 +55,7 @@ Danach schließt ein einziges „Zurück“ den Dialog. Geprüft in Chrome: Kach
 
 ## Kachel selbst maximiert öffnen und wieder schließen
 
-- Eine Kachel kann sich per `openObject(<eigene InstanzID>)` selbst maximiert öffnen (ab Symcon 8.2). Auslöser ist ein Ereignis der Instanz per `UpdateVisualizationValue`. Nur Clients, auf denen die Kachel gerade sichtbar ist, erhalten das Ereignis.
+- Eine Kachel kann sich per `openObject(<eigene InstanzID>)` selbst maximiert öffnen (ab Symcon 9.0). Auslöser ist ein Ereignis der Instanz per `UpdateVisualizationValue`. Nur Clients, auf denen die Kachel gerade sichtbar ist, erhalten das Ereignis.
 - Die neu geöffnete, maximierte Kachel ist ein eigenes iframe. Sie erhält das Ereignis nicht, sondern nur die Daten aus `GetVisualizationTile()`. Was sie zeigen soll, gehört deshalb mit Zeitstempel in diese Daten. Sie übernimmt es nur, wenn es frisch ist (z. B. höchstens 15 s alt).
 - Schließen per `history.back()`, aber nur, wenn `window.top.location.hash` noch dem Stand beim Öffnen entspricht (der Nutzer hat nicht weiter navigiert).
 - Per `openObject` geöffnet erkennt die Kachel an `window.top.location.hash`, der dann auf `/<InstanzID>` endet (manuell maximiert endet er auf die ID des Links). Nur so geöffnete Kacheln dürfen die Anzeige aus ihren ersten Daten übernehmen: Beim Schließen des Dialogs baut die Visu die Kachel im Raster neu auf (neues iframe). Übernimmt diese die noch frische Anzeige, geht sie beim nächsten `history.back()` einen Schritt zu weit zurück.
