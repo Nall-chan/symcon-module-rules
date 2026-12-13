@@ -2,6 +2,8 @@
 
 Ergänzung zu `symcon-module-rules.md`. Gilt für Module mit eigener HTML-Kachel (`SetVisualizationType(1)`, `GetVisualizationTile()`), die die Kachel-Visualisierung als iframe unter `/visu/<InstanzID>` lädt.
 
+Das einheitliche Aussehen (Visu-Farben, Chips, Anordnung, Balken, Größenstufen, Screenshots) regelt `kachel-design.md`; vor Arbeiten am Aussehen einer Kachel lesen.
+
 ## Maximierte Kachel nur mit Visualisierungstyp 2 (ab 9.1)
 
 **Fehlerbild:** Die eigene HTML-Kachel erscheint im Raster, maximiert zeigt die Visu aber nicht das HTML der Kachel.
