@@ -79,3 +79,9 @@ Vorgehen:
 - Jedes Kachel-Modul muss die Aktion zum Nachladen beantworten, sonst erscheint eine Fehlermeldung über der Kachel.
 - Eigene Texte und formatierte Werte von Variablen in `handleMessage` bzw. beim Zeichnen selbst mit `translate()` übersetzen (Werte mit Darstellung sind schon übersetzt, `translate()` gibt sie unverändert zurück). Werte, die eine Übersetzung brauchen, bekommen am besten zusätzlich eine Darstellung.
 - Referenzumsetzung: FritzBox, `libs/tile/tile.js` (`firstDraw`, `FB.T`, `FB.vtext`) und `libs/FritzBoxTile.php` (`ProcessTileAction`, `PushTile`).
+
+## Dunkles Design: Kachel fast schwarz statt in der Kartenfarbe
+
+**Ursache:** `color-scheme` an `html`/`:root` (CSS oder `documentElement.style.colorScheme`). Weicht es von der Seite der Visu ab (dort `normal`), zeichnet der Browser das iframe deckend mit seiner Standardfarbe (dunkel `rgb(18,18,18)`), auch bei `background: transparent`. Im hellen Design fällt es nicht auf, weil beides weiß ist (live gemessen 2026-12-13).
+
+**Regel:** `color-scheme` nur an Eingabefeldern setzen (`select, input { color-scheme: … }`), nie an der ganzen Seite; per Quelltext-Test absichern. In `symcon_tile_preview` ist der Unterschied nicht sicher zu sehen, dunkles Design in der echten Visu prüfen.
