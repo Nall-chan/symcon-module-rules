@@ -21,7 +21,20 @@ Referenzumsetzung: FritzBox, `libs/tile/` (`tile.html`, `tile.css`, `tile.js`) u
 | `--error` / `--on-error` | `--error-color` / `--on-error-color` | Alarm, Fehler, Gefahr |
 
 - Abstufungen nur per `color-mix()` aus `--text`: `--muted` 60 % (Nebentext), `--surface` 7 % (Zeilen, Chips, Eingabefelder), `--line` 18 % (Rahmen, Trennlinien, Balkenhintergrund), Gruppenhintergrund 4 %.
-- Weitere Zustandsfarben (Warnung, OK) nur, wenn die Bedeutung es verlangt, und dann bevorzugt aus der Darstellung der zugehörigen Variable (Farbe der Option bzw. des Intervalls). Eine feste Warnfarbe ist die Ausnahme und steht als eigene Variable mit Kommentar im `:root`, nicht verstreut im CSS.
+- **Bedienung oder Bedeutung** (nach WwxTileVisu, Nutzer 2026-12-13): Die Akzentfarbe zeigt Bedienung (gewählt, an). Ein Zustand oder eine Bedeutung trägt seine Zustandsfarbe, nicht die Akzentfarbe (OK ist grün, nicht Akzent). Das Design der Visu geht immer vor: Fehler bleibt `--error`.
+
+| Zustand | Variable | Standard | Beispiele |
+| --- | --- | --- | --- |
+| Fehler | `--error` | `--error-color` der Visu | Fehler, Alarm, Sperrung, offline |
+| Warnung | `--warning` | Gelb | Warnung, schwache Batterie, schwacher Empfang |
+| Ereignis | `--event` | Orange | dringender Hinweis, „Heute“ |
+| OK | `--ok` | Grün | in Ordnung, erreichbar, verbunden |
+| Info | `--info` | Blau | Hinweis, Aufgabe |
+| Neutral | `--neutral` | `--muted` | unbestimmt, ohne Bewertung |
+
+- Die festen Standardfarben stehen nur als Variablen im `:root` von `tile.css`, nicht verstreut im CSS. Kommt eine Farbe aus der Darstellung der zugehörigen Variable (Farbe der Option bzw. des Intervalls), geht diese vor.
+- Im CSS die Rolle verwenden (`.ok`, `.warning`, `.error` …), nicht den Farbton (`.green`), damit eine geänderte Bedeutung überall folgt.
+- Schrift auf voller Zustandsfarbe: `--on-error` bei Fehler, sonst dunkel oder weiß je nach Helligkeit der Farbe. Getönt (Hintergrund ca. 16 % der Farbe, Schrift in der Farbe) für nicht gewählte oder ruhige Zustände.
 - Hintergrund von `html`/`body` bleibt `transparent`, die Karte zeichnet die Visu.
 
 ## Schrift und Maße
@@ -73,7 +86,7 @@ Feste Anordnung in der ersten Zeile der Gruppe:
 | --- | --- | --- |
 | Auswahl-Chips | `.seg` mit `button` | Pill-Gruppe auf `--surface`, aktiver Chip gefüllt `--accent`/`--on-accent`. Einzeln stehende Pills nur für Kennzeichen, nicht für eine Auswahl |
 | Kennzeichen | `.badge` | Pill 11,5 px auf `--surface`; `.accent`, `.error`, `.off` |
-| Statuspunkt | `.dot` | 9 px, `.on` Akzent, `.err` Fehler, sonst `--disabled` |
+| Statuspunkt | `.dot` | 9 px, Zustandsfarbe nach Rolle (`.ok`, `.warning`, `.error` …), `.on` Akzent nur für „eingeschaltet“, sonst `--disabled` |
 | Schalter | `.toggle` | Pill mit Knopf, an = `--accent` (oder Farbe der Darstellung über `--sw`) |
 | Schaltfläche | `.btn` (Symbol), `.tool` (Text) | `.tool.primary` gefüllt Akzent, `.tool.danger` gefüllt Fehler; große gefüllte Buttons nur für die eine Hauptaktion |
 | Balken | `.bar > i` | 6 px hoch, Radius 3 px, Hintergrund `--line`, Füllung `--chart` |
