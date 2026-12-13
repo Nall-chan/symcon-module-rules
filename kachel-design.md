@@ -32,7 +32,8 @@ Referenzumsetzung: FritzBox, `libs/tile/` (`tile.html`, `tile.css`, `tile.js`) u
 | Info | `--info` | Blau | Hinweis, Aufgabe |
 | Neutral | `--neutral` | `--muted` | unbestimmt, ohne Bewertung |
 
-- Die festen Standardfarben stehen nur als Variablen im `:root` von `tile.css`, nicht verstreut im CSS. Kommt eine Farbe aus der Darstellung der zugehörigen Variable (Farbe der Option bzw. des Intervalls), geht diese vor.
+- **Vorrang der Darstellung** (Nutzer, 2026-12-13): Zeigt die Kachel den Wert einer Variable an, hat die Farbe aus deren Darstellung (Farbe der Option bzw. des Intervalls, eigene vor Standard) Vorrang vor den Zustandsfarben dieser Regeln. Die Zustandsfarben gelten nur, wenn die Darstellung keine Farbe liefert oder die Kachel einen eigenen Zustand ohne Variable zeigt.
+- Die festen Standardfarben stehen nur als Variablen im `:root` von `tile.css`, nicht verstreut im CSS.
 - Im CSS die Rolle verwenden (`.ok`, `.warning`, `.error` …), nicht den Farbton (`.green`), damit eine geänderte Bedeutung überall folgt.
 - Schrift auf voller Zustandsfarbe: `--on-error` bei Fehler, sonst dunkel oder weiß je nach Helligkeit der Farbe. Getönt (Hintergrund ca. 16 % der Farbe, Schrift in der Farbe) für nicht gewählte oder ruhige Zustände.
 - Hintergrund von `html`/`body` bleibt `transparent`, die Karte zeichnet die Visu.
