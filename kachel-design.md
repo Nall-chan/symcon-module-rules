@@ -55,6 +55,7 @@ Referenzumsetzung: FritzBox, `libs/tile/` (`tile.html`, `tile.css`, `tile.js`) u
 - Rastergrößen zum Prüfen: 1 × 1 (mini), 3 × 2 (compact), 7 × 4 (wide), maximiert (full).
 - Inhalt je Stufe:
   - `mini`: nur die wichtigste Kennzahl (KPI) mit kurzem Untertitel, keine Bedienung außer einem Hauptschalter.
+  - In 1 × 1 (ca. 88 px Kartenhöhe) passt nur die Kennzahl. Der Untertitel `.kpi .sub` braucht `line-height: 1.3` und `padding-bottom: 2px`, sonst schneidet `overflow: hidden` die Unterlängen von Poppins ab (z. B. das „g“ in „Störung“; MAP5000, 2026-12-13).
   - `compact`: KPI oder kurze Liste, Chips nur, wenn sie in eine Zeile passen.
   - `wide` und `full`: vollständiger Aufbau (siehe unten).
 
