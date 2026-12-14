@@ -34,11 +34,14 @@ if (!preg_match('/^### 2\. Changelog\n\n(.*?)(?=^#{2,3} )/ms', $Readme, $Match))
     exit(1);
 }
 $Boxes = ['WARNING' => ['orange', 'Warnung'], 'NOTE' => ['blue', 'Hinweis'], 'TIP' => ['green', 'Tipp'], 'IMPORTANT' => ['violet', 'Wichtig'], 'CAUTION' => ['red', 'Achtung']];
-$Colored = fn (string $Text): string => preg_replace_callback('/^> \[!(\w+)\]\n((?:>.*\n?)+)/m', function ($m) use ($Boxes)
+// Farbige Textstellen (<span style="color:…">) zeigt das Forum nur als [color=…] an
+$Spans = fn (string $Text): string => preg_replace('/<span style="color: ?(\w+);?">(.*?)<\/span>/s', '[color=$1]$2[/color]', $Text);
+// Hinter [!TIP] usw. dürfen Leerzeichen stehen (harter Umbruch)
+$Colored = fn (string $Text): string => preg_replace_callback('/^> \[!(\w+)\] *\n((?:>.*\n?)+)/m', function ($m) use ($Boxes)
 {
     [$Color, $Label] = $Boxes[$m[1]] ?? ['blue', $m[1]];
     return '[color=' . $Color . ']**' . $Label . "**[/color]\n\n" . trim(preg_replace('/^> ?/m', '', $m[2])) . "\n";
-}, $Text);
+}, $Spans($Text));
 file_put_contents($argv[2] . '/forum_changelog.md', "### **Changelog**\n\n" . trim($Trim($Links($Colored($Match[1])))) . "\n");
 
 // Erster Beitrag: die README
@@ -51,9 +54,10 @@ $Post = preg_replace('/^!\[[^\]]*\]\(imgs\/install\.png\) *\n\n/m', '', $Post);
 // Übrige Bilder mit relativer Adresse direkt von GitHub laden
 $Post = preg_replace_callback('/!\[([^\]]*)\]\((?!https?:)([^)]+)\)/', fn ($m) => '![' . $m[1] . '](' . str_replace('github.com', 'raw.githubusercontent.com', $Repo) . '/master/' . str_replace(' ', '%20', $m[2]) . ')', $Post);
 $Post = $Links($Post);
-$Post = preg_replace('/^(#{1,4}) (.+)$/m', '$1 **$2**', $Post);
+$Post = preg_replace('/^(#{1,4}) (.+?) *$/m', '$1 **$2**', $Post);
 // Das Forum macht aus jedem Zeilenumbruch eine neue Zeile: Badges ohne harten Umbruch (zwei Leerzeichen) in eine Zeile setzen
 $Post = preg_replace('/^(\[!\[.*\)) ?\n(?=\[!\[)/m', '$1 ', $Post);
+$Post = str_replace(')[![', ') [![', $Post);
 $Post = $Trim($Post);
 if (($argv[3] ?? '') === 'beta') {
     $Post = '### **Beta-Version im Store unter `' . $Name . "` zu finden!**\n\n" . $Post;
