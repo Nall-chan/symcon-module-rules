@@ -30,7 +30,7 @@ Ergänzung zu `symcon-module-rules.md`. Gilt, sobald PHPDoc, `form.json`-Doku, R
     - **2. Voraussetzungen**
     - **3. Software-Installation** <Nur ein Verweis auf die Haupt-README, in allen Modulen gleich formuliert: „Dieses Modul ist Bestandteil der [<Library> Library](../README.md#3-software-installation).“>
     - **4. Einrichten der Instanzen in IP-Symcon**
-    - **5. Statusvariablen**
+    - **5. Statusvariablen** <Tabelle der Statusvariablen, danach immer eine zweite Tabelle „Folgende Profile werden genutzt:“ mit den Spalten `Ident` und `Profil`, sofern Variablen noch Profile (auch Systemprofile wie `~Song`) statt Darstellungen nutzen, sonst entfällt sie. Profile nicht zusätzlich in der Spalte Beschreibung nennen. Per Unit-Test gegen den Modulcode prüfen (Beispiel: Kodi, `PresentationTest::testReadmesListUsedProfiles`).>
     - **6. Visualisierung**
       - **Kachel Visualisierung**
       - **WebFront Visualisierung**
