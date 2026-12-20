@@ -66,6 +66,7 @@ Referenzumsetzung: FritzBox, `libs/tile/` (`tile.html`, `tile.css`, `tile.js`) u
 - **Gruppen** (`.group`): Kasten mit Rahmen `--line`, Radius 12 px, Überschrift `.ghead` (Großbuchstaben, `--muted`). Aktionen einer Gruppe (z. B. „Alle quittieren“, Neu laden) stehen rechts in der Überschrift als `.tool`.
 - **Stand und Neu laden:** „↻ Stand <Uhrzeit>“ unter der Zusammenfassung links bzw. als `.tool` in der Gruppenüberschrift. Nicht als einzelnes Symbol oben rechts (dort liegt der Maximieren-Pfeil).
 - **Hinweise** (`.notice`) unten über die ganze Breite, verschwinden nach einigen Sekunden. **Sicherheitsabfragen** als `.dialog` innerhalb der Kachel.
+- **Keine Zierstreifen** (Nutzer, 2026-12-19, Bring): Kacheln, Gruppen und Zeilen bekommen keinen farbigen Streifen am Rand als Schmuck, nirgends in der Kachel. Ein Strich mit Bedeutung bleibt erlaubt (Akzentstrich für neue Einträge, `.row.new`).
 
 ## Listen mit Filter und Suche
 

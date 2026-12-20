@@ -11,7 +11,7 @@ Ergänzung zu `symcon-module-rules.md`. Gilt, sobald für eine Library ein Thema
   - Hinweisboxen von GitHub (`> [!WARNING]` usw.) rendert das Forum nicht. Sie werden zu farbigem Text mit der Bezeichnung in einer eigenen Zeile, darunter der Text ohne `>`:
     `[color=orange]**Warnung**[/color]` (WARNING), `[color=violet]**Wichtig**[/color]` (IMPORTANT), `[color=blue]**Hinweis**[/color]` (NOTE), `[color=green]**Tipp**[/color]` (TIP), `[color=red]**Achtung**[/color]` (CAUTION).
   - Überschriften fett (`## **1. Funktionsumfang**`), `<!-- omit in toc -->` entfernen, Titel ohne „Symcon-Library: “.
-  - Relative Links zeigen auf GitHub: Anker auf `<Repo>/tree/master#anker`, Modul-READMEs auf `<Repo>/blob/master/<Ordner>`, `LICENSE` auf `<Repo>/blob/master/LICENSE`.
+  - Relative Links zeigen auf GitHub: Anker auf `<Repo>/tree/master#anker`, Modul-READMEs auf `<Repo>/blob/master/<Ordner>`, `LICENSE` auf `<Repo>/blob/master/LICENSE`, Modul-READMEs mit Anker auf `<Repo>/blob/master/<Ordner>/README.md#anker`.
   - Das Bild `imgs/install.png` entfällt; der Satz zur Installation über den Module Store bleibt.
   - Unter „2. Changelog“ steht nur „siehe nächster Beitrag.“
 - **Zweiter Beitrag:** der Changelog aus der Haupt-README (Überschrift `### **Changelog**`), Links ebenfalls auf GitHub. Bei jedem Release wird dieser Beitrag ergänzt und der erste Beitrag an die README angeglichen.

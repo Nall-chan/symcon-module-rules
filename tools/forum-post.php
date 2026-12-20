@@ -23,6 +23,7 @@ $Readme = str_replace("\r\n", "\n", file_get_contents($argv[1] . '/README.md'));
 $Links = function (string $Text) use ($Repo): string
 {
     $Text = preg_replace('/\]\((#[^)]+)\)/', '](' . $Repo . '/tree/master$1)', $Text);
+    $Text = preg_replace_callback('/\]\((?!https?:)([^)#]+?)\/README\.md(#[^)]+)\)/', fn ($m) => '](' . $Repo . '/blob/master/' . str_replace(' ', '%20', $m[1]) . '/README.md' . $m[2] . ')', $Text);
     $Text = preg_replace_callback('/\]\((?!https?:)([^)#]+?)\/README\.md\)/', fn ($m) => '](' . $Repo . '/blob/master/' . str_replace(' ', '%20', $m[1]) . ')', $Text);
     return preg_replace_callback('/(?<!\!)\[([^\]]+)\]\((?!https?:)([^)#]+)\)/', fn ($m) => '[' . $m[1] . '](' . $Repo . '/blob/master/' . str_replace(' ', '%20', $m[2]) . ')', $Text);
 };

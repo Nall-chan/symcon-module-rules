@@ -21,6 +21,8 @@ $this->SetVisualizationType(defined('INSTANCE_VISUALIZATION_TYPE_HTML_FULLSCREEN
 
 Mit Typ 2 greift beim Maximieren auch der „Zurück“-Fehler (nächster Abschnitt); den Workaround deshalb immer einbauen. Live geprüft (Symcon 9.1, BVIP Cam Images, 2026-11-30): maximiert bedienbar, ein „Zurück“ schließt den Dialog.
 
+**Keine Eigenschaft zum Abschalten der eigenen Kachel** (Nutzer, 2026-12-19, Bring): Ob die eigene Kachel oder die Liste der Statusvariablen erscheint, stellt der Nutzer in der Visualisierung an der Kachel ein. Den Visualisierungstyp immer setzen; eine vorhandene Eigenschaft dafür entfällt (mit Hinweis im Changelog).
+
 ## Browser-„Zurück“ schließt die maximierte Kachel nicht
 
 **Fehlerbild:** Nach dem Maximieren einer eigenen HTML-Kachel schließt das erste „Zurück“ im Browser den Dialog nicht. Stattdessen überlagert der Titel der Visu den Inhalt der Kachel. Erst ein weiteres „Zurück“ schließt den Dialog. Normale Kacheln (ohne eigenes HTML) sind nicht betroffen. Beobachtet an FritzBox und YouTube Music (Symcon 9.1, Chrome).
