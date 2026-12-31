@@ -50,9 +50,7 @@ $Post = str_replace($Match[1], "siehe nächster Beitrag.\n\n", $Readme);
 $Post = str_replace(' <!-- omit in toc -->', '', $Post);
 $Post = preg_replace('/^# Symcon-Library: /m', '# ', $Post);
 $Post = $Colored($Post);
-// Das Bild zur Installation entfällt im Forum
-$Post = preg_replace('/^!\[[^\]]*\]\(imgs\/install\.png\) *\n\n/m', '', $Post);
-// Übrige Bilder mit relativer Adresse direkt von GitHub laden
+// Bilder mit relativer Adresse (z. B. imgs/install.png) direkt von GitHub laden
 $Post = preg_replace_callback('/!\[([^\]]*)\]\((?!https?:)([^)]+)\)/', fn ($m) => '![' . $m[1] . '](' . str_replace('github.com', 'raw.githubusercontent.com', $Repo) . '/master/' . str_replace(' ', '%20', $m[2]) . ')', $Post);
 $Post = $Links($Post);
 $Post = preg_replace('/^(#{1,4}) (.+?) *$/m', '$1 **$2**', $Post);

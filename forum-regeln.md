@@ -12,7 +12,7 @@ Ergänzung zu `symcon-module-rules.md`. Gilt, sobald für eine Library ein Thema
     `[color=orange]**Warnung**[/color]` (WARNING), `[color=violet]**Wichtig**[/color]` (IMPORTANT), `[color=blue]**Hinweis**[/color]` (NOTE), `[color=green]**Tipp**[/color]` (TIP), `[color=red]**Achtung**[/color]` (CAUTION).
   - Überschriften fett (`## **1. Funktionsumfang**`), `<!-- omit in toc -->` entfernen, Titel ohne „Symcon-Library: “.
   - Relative Links zeigen auf GitHub: Anker auf `<Repo>/tree/master#anker`, Modul-READMEs auf `<Repo>/blob/master/<Ordner>`, `LICENSE` auf `<Repo>/blob/master/LICENSE`, Modul-READMEs mit Anker auf `<Repo>/blob/master/<Ordner>/README.md#anker`.
-  - Das Bild `imgs/install.png` entfällt; der Satz zur Installation über den Module Store bleibt.
+  - Bilder der README bleiben enthalten, auch `imgs/install.png` unter „3. Software-Installation“. Das Forum lädt sie direkt von GitHub (`raw.githubusercontent.com`) (Nutzer, 2026-12-31, Plugwise).
   - Unter „2. Changelog“ steht nur „siehe nächster Beitrag.“
 - **Zweiter Beitrag:** der Changelog aus der Haupt-README (Überschrift `### **Changelog**`), Links ebenfalls auf GitHub. Bei jedem Release wird dieser Beitrag ergänzt und der erste Beitrag an die README angeglichen.
 
