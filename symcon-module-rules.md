@@ -113,7 +113,7 @@ Das Symcon-System ist über den integrierten MCP-Server `symcon` angebunden (Sym
   - Fehler zyklischer Abfragen (Timer) bei **jedem** Auftreten ausgeben, nicht nur beim ersten Mal oder bei einer Änderung. Fehler im Log sind für den Nutzer das Zeichen, dass etwas defekt ist (Statuskachel der Konsole); Unterdrücken oder Zusammenfassen versteckt den Defekt. Das gilt auch, wenn die Instanz bereits einen Fehlerstatus hat. Ausnahme sind nur die optionalen Zusatzabfragen oben.
 - **Allgemeine Anforderungen an die Module**
   - Discovery und Konfigurator-Instanzen erzeugen Output für ein Configurator-Element. Diese Instanzen müssen GetConfigurationForm() so implementieren, dass die Ergebnisse (suche Geräte und gleiche mit vorhandenen Instanzen in Symcon ab) im Configurator Element korrekt im Feld Values als Tabelle dargestellt werden.
-  - **Zusammenfassung (`SetSummary`):** Konfiguratoren, Splitter und IOs zeigen in der Zusammenfassung entweder ihren eigenen Host bzw. ihre eigene Schnittstelle (z. B. IP/Port, serieller Port) oder die des jeweiligen Parent an. Die Zusammenfassung ist nur eine Anzeige und keine Datenquelle (siehe Lebenszyklus-Methoden).
+  - **Zusammenfassung (`SetSummary`):** Konfiguratoren, Splitter und IOs zeigen in der Zusammenfassung entweder ihren eigenen Host bzw. ihre eigene Schnittstelle (z. B. IP/Port, serieller Port) oder die des jeweiligen Parent an. Hat das Netzwerk eine eigene Adresse, die es eindeutig bezeichnet (z. B. MAC des Funk-Sticks), geht diese vor; die Schnittstelle des Parent erscheint dann nur, solange die Adresse nicht bekannt ist (Nutzer, 2026-12-31, Plugwise). Die Zusammenfassung ist nur eine Anzeige und keine Datenquelle (siehe Lebenszyklus-Methoden).
 
 ## Arbeitsabläufe
 
