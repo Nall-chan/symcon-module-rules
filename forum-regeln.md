@@ -18,7 +18,7 @@ Ergänzung zu `symcon-module-rules.md`. Gilt, sobald für eine Library ein Thema
 
 ## Ablauf
 
-- `php .claude-rules/tools/forum-post.php <Ordner der Library> <Zielordner> [beta]` (`beta` nur bei einer reinen Beta, setzt die Beta-Zeile) erzeugt `forum_post.md` und `forum_changelog.md` aus der Haupt-README (Zielordner außerhalb des Repos, z. B. Scratchpad).
+- `php .claude-rules/tools/forum-post.php <Ordner der Library> <Zielordner> [beta] [Store-Name]` (`beta` nur bei einer reinen Beta, setzt die Beta-Zeile; den Store-Namen liest das Skript aus dem Installationssatz unter „3. Software-Installation“, die Angabe als Parameter geht vor) erzeugt `forum_post.md` und `forum_changelog.md` aus der Haupt-README (Zielordner außerhalb des Repos, z. B. Scratchpad).
 - Im Browser des Nutzers (Chrome, dort ist er im Forum angemeldet) `https://community.symcon.de/new-topic?title=<Titel>&category_id=73` öffnen, den Text über die Zwischenablage einfügen und die Vorschau prüfen (Badges, farbige Texte, Links).
 - Vor dem Klick auf „Thema erstellen“ bzw. „Antworten“ den Nutzer fragen: Der Beitrag ist öffentlich. Als Vergleich dient der Rohtext eines vorhandenen Themas (`https://community.symcon.de/raw/<Themen-ID>/1`).
 - Nach dem Anlegen den Link des Themas in den Badge „Modul Version“ der Haupt-README eintragen (statt des GitHub-Links) und in `STATUS.md` vermerken.
