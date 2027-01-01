@@ -29,7 +29,7 @@ Ergänzung zu `symcon-module-rules.md`. Gilt, sobald PHPDoc, `form.json`-Doku, R
     - **1. Funktionsumfang**
     - **2. Voraussetzungen**
     - **3. Software-Installation** <Nur ein Verweis auf die Haupt-README, in allen Modulen gleich formuliert: „Dieses Modul ist Bestandteil der [<Library> Library](../README.md#3-software-installation).“>
-    - **4. Einrichten der Instanzen in IP-Symcon**
+    - **4. Einrichten der Instanzen in Symcon**
     - **5. Statusvariablen** <Tabelle der Statusvariablen, danach immer eine zweite Tabelle „Folgende Profile werden genutzt:“ mit den Spalten `Ident` und `Profil`, sofern Variablen noch Profile (auch Systemprofile wie `~Song`) statt Darstellungen nutzen, sonst entfällt sie. Profile nicht zusätzlich in der Spalte Beschreibung nennen. Per Unit-Test gegen den Modulcode prüfen (Beispiel: Kodi, `PresentationTest::testReadmesListUsedProfiles`).>
     - **6. Visualisierung**
       - **Kachel Visualisierung**
@@ -56,9 +56,10 @@ Ergänzung zu `symcon-module-rules.md`. Gilt, sobald PHPDoc, `form.json`-Doku, R
     - `> [!NOTE]` Einschränkungen und Hintergrundinfos (z.B. Funktion aktuell nicht verfügbar).
     - `> [!TIP]` Empfohlene Vorgehensweise (z.B. Instanzen über die Discovery anlegen).
     - `> [!IMPORTANT]` Pflichtvoraussetzungen und häufige Fehlbedienungen (z.B. erwartetes Werteformat, Erreichbarkeit ohne Anmeldung, kommerzielle Nutzung).
-    - `> [!WARNING]` Gefahr von Fehlfunktionen oder Datenverlust (z.B. Löschen von Statusvariablen, Testphase der Library).
+    - `> [!WARNING]` Gefahr von Fehlfunktionen oder Datenverlust (z.B. Löschen von Statusvariablen, Testphase der Library). Den Hinweis auf die Testphase spätestens mit der ersten Stable-Einreichung entfernen, in der Haupt-README und in allen Modul-READMEs (Nutzer, 2027-01-01, MAP5000).
     - `> [!CAUTION]` Nicht rückgängig zu machende Aktionen.
     - Der Standardtext in **8. Aktionen** bleibt fetter Fließtext und wird nicht in eine Hinweisbox gesetzt.
+  - **Name „Symcon“:** In READMEs, Formularen und allen Texten „Symcon“ schreiben, nie den alten Namen „IP-Symcon“ (Empfehlung des Module Store). Bei jeder Überarbeitung einer README danach suchen und ersetzen, auch in Überschriften und Ankern (`#4-einrichten-der-instanzen-in-symcon`) (Nutzer, 2027-01-01, MAP5000).
   - PHP-Code (Funktionssignaturen und Beispiele) immer als Codeblock mit Sprachangabe ` ```php `, nie als Inline-Code. Signaturen im Format `bool PREFIX_Funktion(integer $InstanzID, string $Wert);`, Beispiele mit der Instanz-ID `12345` und Leerzeichen nach Kommas.
   - **4. Einrichten der Instanzen:** Die Tabelle der Eigenschaften enthält die Spalten `Eigenschaft` (Beschriftung im Formular) | `Name` (Property-Name) | `Typ` | `Standardwert` | `Beschreibung`, damit Nutzer `IPS_SetProperty` verwenden können. Wertebereiche, Bedeutung von Integer-Auswahlwerten (z.B. `0` = Ping, `1` = Bedingung) und ein Beispiel mit `IPS_SetProperty` + `IPS_ApplyChanges` angeben. Werden Eigenschaften eines übergeordneten Moduls (z.B. Client Socket) benötigt oder von der Instanz verwaltet, darauf hinweisen.
   - **7. PHP-Befehlsreferenz:** Für jeden Parameter genau beschreiben, welche Werte erwartet werden und woher der Nutzer sie bekommt (z.B. welcher Teil einer URL eine ID ist, typische Präfixe, häufige Verwechslungen), welche Parameterkombinationen zulässig sind und was der Rückgabewert tatsächlich aussagt. Beispiele mit echten, getesteten Werten.
