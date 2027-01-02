@@ -70,6 +70,10 @@ Der Slave holt alle 5 Sekunden ein vollständiges Abbild des Masters (`IPS_GetSn
 
 **Übergeordnete Instanz:** Instanzen, die im laufenden Betrieb auf dem Master angelegt wurden, standen auf dem Slave ohne übergeordnete Instanz da (`ConnectionID` 0). Auch Trennen und neu Verbinden auf dem Master kam nicht an, und nach dem Hochstufen fehlte die Verbindung weiter. `SendDataToParent` meldete „No parent instance was configured which could process our data“. Nach einem Neustart des Slaves waren alle Verbindungen da. Nach dem Anlegen oder Umhängen von Geräten, Splittern und IOs den Slave deshalb neu starten.
 
+Das liegt am Abgleich selbst, nicht am Modul (gemessen mit Cutter und Register Variable am Client Socket, verbunden per `IPS_ConnectInstance`): Die `connectionID` steht im Abbild des Masters, der Slave übernimmt sie nicht. Das gilt auch, wenn die übergeordnete Instanz auf dem Slave schon vorhanden ist. Im Log des Slaves steht dazu nichts, `FM_CONNECT` kommt nicht an.
+
+Ein `IPS_ConnectInstance` direkt auf dem Slave wirkt, löst dort `FM_CONNECT` aus und blieb über die nächsten Abgleiche bestehen (beobachtet 13 s). Der Neustart ist dann nicht nötig. Die Instanz hat in diesem Fall aber kein `ApplyChanges` mit vorhandenen Variablen gesehen: In `ApplyChanges` gemerkte IDs eigener Variablen sind weiter 0. Werden die Variablen angelegt, kommt je Variable `OM_CHILDADDED` an, sofern das Modul sich dafür registriert hat.
+
 ### Neue Instanz im laufenden Betrieb
 
 Auf dem Slave laufen nacheinander:
