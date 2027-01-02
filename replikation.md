@@ -87,7 +87,7 @@ In beiden `ApplyChanges` fehlen also alle eigenen Kindobjekte. Das betrifft jede
 
 Für Variablen gemessen: `SetValue` liefert `false` mit der Warnung „Object with ident … could not be found“, und ein `RegisterMessage` auf die eigene Variable ist nicht möglich. Es folgt kein weiteres `ApplyChanges`.
 
-**Kindobjekte im StandBy nicht selbst anlegen:** Das Muster „fehlt das Objekt, dann `IPS_CreateMedia` / `IPS_CreateEvent` / `IPS_CreateScript` mit Ident“ wirkt auf dem Slave wirklich, anders als `RegisterVariable…`. Kommt danach das Objekt des Masters mit demselben Ident, scheitert der Abgleich: „Fehlschlag 1/3: Ident must be unique for each category“. Der nächste Abgleich entfernt das eigene Objekt und läuft weiter. Bei 5 gleichzeitig angelegten Instanzen waren es aber 3 Fehlschläge in Folge, mit `FailoverCount` 3 und `FailoverActive` reicht das zum Hochstufen (gemessen mit einem Medienobjekt; `RegisterScript` nicht geprüft). Deshalb in `ApplyChanges` und `Create` auf StandBy prüfen, bevor ein Objekt angelegt wird.
+**Kindobjekte im StandBy nicht selbst anlegen:** Das Muster „fehlt das Objekt, dann `IPS_CreateMedia` / `IPS_CreateEvent` / `IPS_CreateScript` mit Ident“ wirkt auf dem Slave wirklich, anders als `RegisterVariable…`. Dasselbe gilt für `RegisterScript` (gemessen in `Create`). Kommt danach das Objekt des Masters mit demselben Ident, scheitert der Abgleich: „Fehlschlag 1/3: Ident must be unique for each category“. Der nächste Abgleich entfernt das eigene Objekt und läuft weiter. Bei 5 gleichzeitig angelegten Instanzen waren es aber 3 Fehlschläge in Folge, mit `FailoverCount` 3 und `FailoverActive` reicht das zum Hochstufen (gemessen mit einem Medienobjekt; mit `RegisterScript` waren es 2 Fehlschläge). Deshalb in `ApplyChanges` und `Create` auf StandBy prüfen, bevor ein Objekt angelegt wird.
 
 Zwei Folgen für den Modulcode (Beispiel: SqueezeBox 4.32, Player und Splitter; per Unit-Test geprüft, nicht auf einem Slave):
 
@@ -148,6 +148,7 @@ Eingestellt in der Kern-Instanz „Replication“ des Slaves mit `FailoverActive
 
 - **`FailoverActive` aus:** Der Slave zählt nur Fehlschläge (beobachtet bis 7/3) und bleibt im StandBy. Übernehmen muss er von Hand per `IPS_PromoteToReplicationMaster()`. Ist der Master wieder erreichbar, läuft der Abgleich von selbst weiter.
 - **`FailoverActive` ein:** Nach `FailoverCount` Fehlschlägen (3, rund 15 s) stuft er sich selbst hoch, im Log „Initiiere Failover nach Sync 3 Ausfällen!“.
+- **`FailoverCount` 0:** Mit `FailoverActive` aus zählt das Log „Fehlschlag 1/0“, „2/0“, „3/0“ usw. weiter, der Slave stuft sich nie hoch. Mit `FailoverActive` ein stuft er sich dagegen schon wenige Sekunden nach dem Start hoch („Initiiere Failover nach Sync 0 Ausfällen!“), obwohl der Master läuft. Also nie 0 zusammen mit „ein“ verwenden.
 - **Von allein zurück geht er nicht**, auch wenn der Master wieder erreichbar ist (beobachtet rund eine Minute). Erst `IPS_DemoteToReplicationSlave()` startet den Abgleich wieder.
 - **Auch ein Modulfehler löst das Failover aus**, obwohl der Master läuft: ein fehlendes Modul auf dem Slave oder eine Ausnahme im `ApplyChanges` einer neuen Instanz (gemessen mit VoiceRSS 2.30). Beide Systeme sind dann gleichzeitig aktiv.
 
