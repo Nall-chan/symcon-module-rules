@@ -92,6 +92,7 @@ Kommt durch die Änderung eine Variable hinzu, legt der Slave sie vor dem `Apply
 | Aufruf auf dem Slave im StandBy | Ergebnis |
 | --- | --- |
 | `RegisterVariable…`, `MaintainVariable` (anlegen) | wird übersprungen, nur eine DEBUG-Meldung im Log: „Überspringe RegisterVariable für '…' aufgrund einer aktivierten Replikation!“ |
+| `EnableAction` auf eine fehlende Variable | liefert `false` mit der Warnung „Object with ident … could not be found“, kein Abbruch |
 | `UnregisterVariable` | **löscht wirklich**, der nächste Abgleich legt die Variable neu an |
 | `SetValue`, `WriteAttribute…`, Name ändern | wirkt, bis der Abgleich den Wert des Masters zurückschreibt |
 | `SetStatus` | wirkt und bleibt, auch ein falsches 102 |
