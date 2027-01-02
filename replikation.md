@@ -87,7 +87,7 @@ In beiden `ApplyChanges` fehlen also die eigenen Variablen. `SetValue` liefert `
 
 Zwei Folgen für den Modulcode (Beispiel: SqueezeBox 4.32, Player und Splitter; per Unit-Test geprüft, nicht auf einem Slave):
 
-- **Eigene Variable in `ApplyChanges` lesen:** `$this->GetValue()` liefert bei fehlender Variable `false` mit Warnung (auf dem Slave gemessen). Geht der Wert bei `strict_types=1` an einen `int`-Parameter, bricht `ApplyChanges` mit einem `TypeError` ab, und alles danach (Timer, `SetStatus`) entfällt. Vorher `FindIDForIdent(…) > 0` prüfen und sonst einen Standardwert nehmen.
+- **Eigene Variable in `ApplyChanges` lesen:** `$this->GetValue()` liefert bei fehlender Variable `false` mit Warnung (auf dem Slave gemessen). Geht der Wert bei `strict_types=1` an einen `int`-Parameter, bricht `ApplyChanges` mit einem `TypeError` ab, und alles danach (Timer, `SetStatus`) entfällt. Auch der Abgleich scheitert dann an dieser Stelle: Der Slave entfernt die Instanz wieder und versucht es alle 5 Sekunden neu („Fehlschlag n/3“ im Log). Solange kommen auch alle anderen Änderungen nicht an (gemessen mit VoiceRSS 2.30). Eine Warnung allein bricht den Abgleich nicht ab. Vorher `FindIDForIdent(…) > 0` prüfen und sonst einen Standardwert nehmen.
 - **`VM_UPDATE` eigener Variablen:** IDs und `RegisterMessage` in eine eigene Methode legen und sie in `ApplyChanges` **und** beim Verbinden aufrufen (`IOChangeState` mit `IS_ACTIVE`). Bei ID 0 nicht registrieren.
 
 Beim **Neustart** des Slaves ist es einfacher: ein `Create` und ein `ApplyChanges` im Runlevel `KR_INIT`, mit den Werten des Masters und mit vorhandenen Variablen. Danach kommt `IPS_KERNELSTARTED` wie gewohnt.
