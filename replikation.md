@@ -8,7 +8,7 @@ Die Funktionen `IPS_*Replication*` sind laut Symcon-Dokumentation nur für den i
 
 1. Im StandBy den Status auf **106** setzen und nichts verbinden. Nur Instanzen im Status 106 bekommen beim Hochstufen ein `ApplyChanges`. Eine Instanz auf 102, 104 oder 201 erfährt vom Hochstufen nichts.
 2. Die Prüfung gehört in `ApplyChanges`. Beim Hoch- und beim Herunterstufen ruft Symcon es auf, und die Prüfung liefert dann schon den neuen Zustand. Beim Herunterstufen muss `ApplyChanges` eine bestehende Verbindung selbst beenden.
-3. Auf einem Slave legt `RegisterVariable…` nichts an, **auch nicht nach dem Hochstufen**. Code muss damit umgehen, dass eine eigene Variable fehlt.
+3. Auf einem Slave legt `RegisterVariable…` nichts an, **auch nicht nach dem Hochstufen**. Code muss damit umgehen, dass ein eigenes Kindobjekt fehlt (Variable, Skript, Medium, Ereignis, Kategorie, Link, Unterinstanz).
 4. Timer muss ein Modul im StandBy nicht abschalten. `MessageSink`, `RequestAction`, öffentliche Funktionen und der Datenfluss laufen dagegen weiter und müssen selbst auf StandBy prüfen.
 5. Was nach dem Hochstufen gebraucht wird, gehört in ein Attribut. Buffer, Timer-Intervalle und die Zusammenfassung werden nicht übertragen.
 6. Neue Module zuerst auf dem Slave installieren. Ein fehlendes Modul hält den ganzen Abgleich an.
@@ -81,9 +81,11 @@ Auf dem Slave laufen nacheinander:
 1. `Create`
 2. `ApplyChanges` mit den **Standardwerten** der Eigenschaften und Attribute (Status vorher 101)
 3. `ApplyChanges` mit den Eigenschaften und Attributen des Masters
-4. erst danach werden die Statusvariablen angelegt
+4. erst danach werden die Kindobjekte angelegt, nicht nur Statusvariablen, sondern auch Skripte, Medien, Ereignisse, Kategorien, Links und Unterinstanzen (Reihenfolge im Log gemessen)
 
-In beiden `ApplyChanges` fehlen also die eigenen Variablen. `SetValue` liefert `false` mit der Warnung „Object with ident … could not be found“, und ein `RegisterMessage` auf die eigene Variable ist nicht möglich. Es folgt kein weiteres `ApplyChanges`.
+In beiden `ApplyChanges` fehlen also alle eigenen Kindobjekte. Das betrifft jeden Zugriff darauf, nicht nur `GetValue`: `GetIDForIdent` und `IPS_GetObjectIDByIdent` liefern `false`, und jede Funktion, die diese ID als `int` erwartet, kann bei `strict_types=1` abbrechen (`IPS_GetMediaContent`, `IPS_SetEventActive`, `IPS_RunScript` usw.). Vor jedem Zugriff prüfen, ob das Objekt vorhanden ist.
+
+Für Variablen gemessen: `SetValue` liefert `false` mit der Warnung „Object with ident … could not be found“, und ein `RegisterMessage` auf die eigene Variable ist nicht möglich. Es folgt kein weiteres `ApplyChanges`.
 
 Zwei Folgen für den Modulcode (Beispiel: SqueezeBox 4.32, Player und Splitter; per Unit-Test geprüft, nicht auf einem Slave):
 
@@ -138,10 +140,19 @@ Ein Modul, das in `MessageSink` auf `VM_UPDATE` schaltet oder sendet, tut das im
 - Instanzen, die beim Hochstufen nicht auf 106 standen, bekommen kein `ApplyChanges`. Eine PHP-IO ohne Prüfung bleibt also auf 102 und damit neben dem Master aktiv.
 - Der nächste Abgleich verwirft alles, was im hochgestuften Zustand geändert wurde: Werte, Attribute, Eigenschaften (mit `ApplyChanges`), Namen und neu angelegte Objekte.
 
+## Automatisches Failover
+
+Eingestellt in der Kern-Instanz „Replication“ des Slaves mit `FailoverActive` und `FailoverCount` (im Test 3). Gemessen mit gesperrter Route zum Master:
+
+- **`FailoverActive` aus:** Der Slave zählt nur Fehlschläge (beobachtet bis 7/3) und bleibt im StandBy. Übernehmen muss er von Hand per `IPS_PromoteToReplicationMaster()`. Ist der Master wieder erreichbar, läuft der Abgleich von selbst weiter.
+- **`FailoverActive` ein:** Nach `FailoverCount` Fehlschlägen (3, rund 15 s) stuft er sich selbst hoch, im Log „Initiiere Failover nach Sync 3 Ausfällen!“.
+- **Von allein zurück geht er nicht**, auch wenn der Master wieder erreichbar ist (beobachtet rund eine Minute). Erst `IPS_DemoteToReplicationSlave()` startet den Abgleich wieder.
+- **Auch ein Modulfehler löst das Failover aus**, obwohl der Master läuft: ein fehlendes Modul auf dem Slave oder eine Ausnahme im `ApplyChanges` einer neuen Instanz (gemessen mit VoiceRSS 2.30). Beide Systeme sind dann gleichzeitig aktiv.
+
 ## Fehlendes oder anderes Modul auf dem Slave
 
 - **Modul fehlt, Instanz wird im Betrieb angelegt:** Der Abgleich bricht an dieser Stelle ab, im Log „Fehlschlag 1/3: Cannot find module with GUID …“ (die zweite Zahl ist `FailoverCount`). Ab da kommen auch alle anderen Änderungen nicht mehr an, bis das Modul auf dem Slave geladen ist. Danach holt der Abgleich alles nach.
-- **Mit automatischem Failover (`FailoverActive`) stuft sich der Slave dann selbst hoch**, obwohl der Master läuft. Im Test nach 3 Fehlschlägen, also nach etwa 10 s. Beide Systeme sind dann gleichzeitig aktiv. Von allein zurück geht der Slave nicht, solange man ihn nicht herunterstuft (beobachtet über rund eine Minute).
+- **Mit automatischem Failover (`FailoverActive`) stuft sich der Slave dann selbst hoch**, obwohl der Master läuft, siehe „Automatisches Failover“.
 - **Modul fehlt beim Start des Slaves:** Der Abgleich läuft, die Instanz steht auf 105 („Modul mit der GUID … nicht gefunden“).
 - **Master hat eine neuere Version mit neuer Eigenschaft oder neuem Attribut:** kein Fehler. Bei der neuen Eigenschaft läuft auf dem Slave einmal `ApplyChanges`.
 - **Slave hat eine neuere Version mit neuer Eigenschaft:** Der Abgleich entfernt sie aus der Konfiguration, `IPS_GetProperty` meldet „Eigenschaft … nicht gefunden“. Der Abgleich läuft weiter. Bei einem Update deshalb beide Systeme kurz nacheinander aktualisieren.
@@ -160,7 +171,6 @@ Slave und Master arbeiten beide: Status 102, eingebaute IOs verbinden sich, Time
 
 ## Nicht geprüft
 
-- automatisches Failover bei einem wirklich ausgefallenen Master (ausgelöst nur über das fehlende Modul)
 - Start des Slaves ohne erreichbaren Master (laut Dokumentation startet er nach mehreren Versuchen selbst als Master)
 - WebHooks, WebOAuth und Kachel-Visualisierung auf dem Slave
 - unterschiedliche Symcon-Versionen auf Master und Slave
